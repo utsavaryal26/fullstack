@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Study Corner: a student learning resource platform with courses, study materials, videos and study tips.">
+  <title>Study Corner | Student Learning Resource Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER: website branding + navigation -->
+  <header class="site-header">
+    <a href="#home" class="brand">
+      <span class="brand-mark" aria-hidden="true">SC</span>
+      <span class="brand-text">
+        <strong>Study Corner</strong>
+        <small>Learning resources for students</small>
+      </span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#media">Media</a></li>
+        <li><a href="#tips">Study Tips</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PAGE LAYOUT: main content + sidebar (CSS Grid) -->
+  <div class="layout">
+
+    <main>
+
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <figure class="hero-image">
+          <img src="images/hero.jpg" alt="Illustration of an open book with the words Learn something new every day">
+          <figcaption>Free learning materials, all in one place.</figcaption>
+        </figure>
+        <div class="hero-text">
+          <p class="eyebrow">Welcome, learner</p>
+          <h1>Everything you need to study smarter</h1>
+          <p>Study Corner brings together short courses, trusted learning resources,
+             videos and practical study tips, so you spend less time searching and
+             more time learning.</p>
+          <a href="#courses" class="button">Browse courses</a>
+        </div>
+      </section>
+
+      <!-- COURSES (CSS Grid card layout) -->
+      <section id="courses">
+        <h2>Courses</h2>
+        <p class="section-intro">Pick a course that matches your level. Each course includes notes,
+           practice tasks and a short quiz.</p>
+
+        <div class="course-grid">
+
+          <article class="course-card featured">
+            <img src="images/Web.jpg" alt="Browser window with a code symbol representing web development">
+            <div class="card-body">
+              <p class="badge">Most popular</p>
+              <h3>Web Development</h3>
+              <p>Learn how websites are built using semantic HTML and modern CSS,
+                 including Flexbox, Grid and responsive design for every screen size.</p>
+              <ul class="tags">
+                <li>Beginner</li>
+                <li>6 weeks</li>
+                <li>HTML &amp; CSS</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <img src="images/Data.jpg" alt="Bar chart representing data basics">
+            <div class="card-body">
+              <h3>Data Basics</h3>
+              <p>Read charts and tables with confidence and spot patterns in data.</p>
+              <ul class="tags">
+                <li>Beginner</li>
+                <li>4 weeks</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <img src="images/database.jpg" alt="Database cylinder icon representing database design">
+            <div class="card-body">
+              <h3>Database Design</h3>
+              <p>Plan tables, keys and relationships, then query them with SQL.</p>
+              <ul class="tags">
+                <li>Intermediate</li>
+                <li>5 weeks</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <img src="images/git.jpg" alt="Branch diagram representing Git and GitHub version control">
+            <div class="card-body">
+              <h3>Git &amp; GitHub</h3>
+              <p>Track your code, commit often and push your projects online.</p>
+              <ul class="tags">
+                <li>Beginner</li>
+                <li>2 weeks</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <img src="images/Study.jpg" alt="Graduation cap representing study skills">
+            <div class="card-body">
+              <h3>Study Skills</h3>
+              <p>Take better notes, plan your week and prepare for exams.</p>
+              <ul class="tags">
+                <li>All levels</li>
+                <li>1 week</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- LEARNING RESOURCES (Flexbox with wrap) -->
+      <section id="resources">
+        <h2>Learning Resources</h2>
+        <p class="section-intro">Trusted websites we recommend for practice and reference.</p>
+
+        <div class="resource-list">
+          <article class="resource">
+            <h3>Documentation</h3>
+            <ul>
+              <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
+              <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a></li>
+              <li><a href="https://www.php.net/" target="_blank" rel="noopener">PHP Manual</a></li>
+            </ul>
+          </article>
+
+          <article class="resource">
+            <h3>Practice Games</h3>
+            <ul>
+              <li><a href="https://flexboxfroggy.com/" target="_blank" rel="noopener">Flexbox Froggy</a></li>
+              <li><a href="https://cssgridgarden.com/" target="_blank" rel="noopener">CSS Grid Garden</a></li>
+            </ul>
+          </article>
+
+          <article class="resource">
+            <h3>Guides</h3>
+            <ul>
+              <li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" rel="noopener">A Complete Guide to Flexbox</a></li>
+              <li><a href="https://css-tricks.com/snippets/css/complete-guide-grid/" target="_blank" rel="noopener">A Complete Guide to Grid</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- MULTIMEDIA: video + audio -->
+      <section id="media">
+        <h2>Watch and Listen</h2>
+
+        <div class="media-grid">
+          <figure>
+            <video controls preload="metadata" poster="images/webdep.jpg">
+              <source src="media/intro.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Video: a quick introduction to Study Corner.</figcaption>
+          </figure>
+
+          <figure>
+            <div class="audio-card">
+              <h3>Focus Sounds</h3>
+              <p>Calm background sound to help you concentrate during a study session.</p>
+              <audio controls preload="metadata">
+                <source src="media/focus.mp3" type="audio/mpeg">
+                <source src="media/focus.ogg" type="audio/ogg">
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+            <figcaption>Audio: 30-second focus soundtrack.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STUDY TIPS -->
+      <section id="tips">
+        <h2>Study Tips</h2>
+        <ol class="tips-list">
+          <li><strong>Work in short blocks.</strong> Study for 25 to 35 minutes, then take a 5-minute break.</li>
+          <li><strong>Practise, don't just read.</strong> Build small examples to test what you learn.</li>
+          <li><strong>Limit distractions.</strong> Put your phone away and stop doomscrolling.</li>
+          <li><strong>Look after yourself.</strong> Drink enough water and get enough sleep.</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR: secondary information -->
+    <aside>
+      <section class="side-block">
+        <h2>Announcements</h2>
+
+        <article class="announcement">
+          <h3>New course added</h3>
+          <p>Git &amp; GitHub is now available for all students.</p>
+        </article>
+
+        <article class="announcement">
+          <h3>Reminder</h3>
+          <p>Stay consistent with your daily learning goals.</p>
+        </article>
+
+        <article class="announcement">
+          <h3>Keep learning!</h3>
+          <p>Every day is a new opportunity to learn something better.</p>
+        </article>
+      </section>
+
+      <section class="side-block">
+        <h2>Upcoming</h2>
+        <ul class="deadlines">
+          <li><span>Week 2</span> Workshop submission</li>
+          <li><span>Week 7</span> Practical exam</li>
+          <li><span>Week 13</span> Final project demo</li>
+        </ul>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-grid">
+      <section>
+        <h2>Study Corner</h2>
+        <p>A student learning resource platform built with HTML and CSS.</p>
+      </section>
+
+      <section>
+        <h2>Quick Links</h2>
+        <ul>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#tips">Study Tips</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p><a href="mailto:np03cy5a260001@heraldcollege.edu.np">np03cy5a260001@heraldcollege.edu.np</a></p>
+        <p>Herald College Kathmandu</p>
+      </section>
+
+      <p class="copyright">&copy; 2026 Study Corner. Built for 5CS045 Full Stack Web Development, Week 1.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
