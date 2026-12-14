@@ -1,17 +1,67 @@
 <!DOCTYPE html>
+<!-- The line above tells the browser this is a modern HTML5 page.
+     It must always be the very first line. -->
+
+<!--
+  =====================================================================
+  Study Corner - Student Learning Resource Platform
+  Week 1 Workshop (5CS045 Full Stack Web Development)
+
+  This file is the STRUCTURE of the page (what is on it).
+  style.css is the DESIGN of the page (how it looks).
+
+  The page is built from these big blocks, top to bottom:
+    1. <header>  - logo + navigation menu
+    2. <div class="layout"> - holds <main> and <aside> side by side
+         <main>  - the main content (hero, courses, resources, media, tips)
+         <aside> - the sidebar (announcements, upcoming dates)
+    3. <footer>  - about, quick links, contact, copyright
+  =====================================================================
+-->
+
+<!-- lang="en" tells browsers and screen readers the page is in English -->
 <html lang="en">
+
+<!-- =====================================================================
+     <head> = information ABOUT the page. Nothing here shows on the page.
+     ===================================================================== -->
 <head>
+  <!-- Character set: lets the page show all letters and symbols correctly -->
   <meta charset="UTF-8">
+
+  <!-- VERY IMPORTANT for responsive design: makes phones use their real
+       screen width instead of pretending to be a desktop screen.
+       Without this line, the media queries in style.css would not work on phones. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Short summary of the page, used by search engines like Google -->
   <meta name="description" content="Study Corner: a student learning resource platform with courses, study materials, videos and study tips.">
+
+  <!-- Text shown on the browser tab -->
   <title>Study Corner | Student Learning Resource Platform</title>
+
+  <!-- Connects this page to the CSS file that styles it -->
   <link rel="stylesheet" href="style.css">
 </head>
+
+<!-- =====================================================================
+     <body> = everything you actually SEE on the page
+     ===================================================================== -->
 <body>
 
-  <!-- HEADER: website branding + navigation -->
+  <!-- =================================================================
+       1. HEADER - website branding (logo) + navigation menu
+       Semantic tag <header>: tells the browser "this is the top of the page".
+       In CSS it uses FLEXBOX: stacked on phones, logo-left / menu-right on
+       tablet and desktop.
+       ================================================================= -->
   <header class="site-header">
+
+    <!-- The logo. It is a link (<a>) so clicking it scrolls back to the top.
+         href="#home" means "go to the element with id="home" on this page". -->
     <a href="#home" class="brand">
+      <!-- The orange "SC" square. aria-hidden="true" hides it from screen
+           readers because it is only decoration. -->
       <span class="brand-mark" aria-hidden="true">SC</span>
       <span class="brand-text">
         <strong>Study Corner</strong>
@@ -19,7 +69,11 @@
       </span>
     </a>
 
+    <!-- Semantic tag <nav>: marks this as the main navigation menu.
+         aria-label gives it a name for screen readers. -->
     <nav aria-label="Main navigation">
+      <!-- The menu is a list (<ul>) of links. Each link jumps to a section
+           further down the page using its id (for example #courses). -->
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#courses">Courses</a></li>
@@ -31,50 +85,85 @@
     </nav>
   </header>
 
-  <!-- PAGE LAYOUT: main content + sidebar (CSS Grid) -->
+  <!-- =================================================================
+       2. PAGE LAYOUT - a wrapper that holds <main> and <aside>.
+       It is a <div> (not a semantic tag) because it is ONLY used for
+       styling: CSS GRID puts main (75%) and the sidebar (25%) side by side
+       on desktop, and stacks them on phones and tablets.
+       ================================================================= -->
   <div class="layout">
 
+    <!-- Semantic tag <main>: the main, unique content of this page.
+         There should only be ONE <main> per page. -->
     <main>
 
-      <!-- HERO -->
+      <!-- ---------------------------------------------------------------
+           HERO SECTION - the big welcome area at the top.
+           id="home" is what the "Home" menu link jumps to.
+           CSS uses FLEXBOX: image above text on phones, side by side on
+           tablet and desktop.
+           --------------------------------------------------------------- -->
       <section id="home" class="hero">
+
+        <!-- <figure> groups an image with its caption (<figcaption>) -->
         <figure class="hero-image">
+          <!-- alt text describes the image for screen readers and shows
+               if the image fails to load -->
           <img src="images/hero.jpg" alt="Illustration of an open book with the words Learn something new every day">
           <figcaption>Free learning materials, all in one place.</figcaption>
         </figure>
+
+        <!-- A <div> is fine here: it only groups the text for layout -->
         <div class="hero-text">
           <p class="eyebrow">Welcome, learner</p>
+          <!-- <h1> = the most important heading on the page (use only one) -->
           <h1>Everything you need to study smarter</h1>
           <p>Study Corner brings together short courses, trusted learning resources,
              videos and practical study tips, so you spend less time searching and
              more time learning.</p>
+          <!-- A link styled to look like a button (see .button in CSS) -->
           <a href="#courses" class="button">Browse courses</a>
         </div>
       </section>
 
-      <!-- COURSES (CSS Grid card layout) -->
+      <!-- ---------------------------------------------------------------
+           COURSES SECTION - course cards in a CSS GRID.
+           Phone: 1 column | Tablet: 2 columns | Desktop: 3 columns.
+           --------------------------------------------------------------- -->
       <section id="courses">
+        <!-- <h2> = a section heading (one level below <h1>) -->
         <h2>Courses</h2>
         <p class="section-intro">Pick a course that matches your level. Each course includes notes,
            practice tasks and a short quiz.</p>
 
+        <!-- This div is the GRID container. Each <article> inside it is one
+             grid item (one card). -->
         <div class="course-grid">
 
+          <!-- <article> = a self-contained piece of content (one course).
+               The extra class "featured" makes this card SPAN 2 COLUMNS in
+               the grid (grid-column: span 2 in CSS) and gives it an orange border. -->
           <article class="course-card featured">
             <img src="images/Web.jpg" alt="Browser window with a code symbol representing web development">
             <div class="card-body">
               <p class="badge">Most popular</p>
+              <!-- <h3> = a heading inside a section -->
               <h3>Web Development</h3>
               <p>Learn how websites are built using semantic HTML and modern CSS,
                  including Flexbox, Grid and responsive design for every screen size.</p>
+              <!-- The little pill labels are a list. CSS uses FLEXBOX with
+                   flex-wrap so they drop onto a new line if there is no room. -->
               <ul class="tags">
                 <li>Beginner</li>
                 <li>6 weeks</li>
+                <!-- &amp; is how you write the & symbol in HTML -->
                 <li>HTML &amp; CSS</li>
               </ul>
             </div>
           </article>
 
+          <!-- The remaining cards follow exactly the same pattern:
+               image, then title, description and tags. -->
           <article class="course-card">
             <img src="images/Data.jpg" alt="Bar chart representing data basics">
             <div class="card-body">
@@ -123,10 +212,14 @@
             </div>
           </article>
 
-        </div>
-      </section>
+        </div> <!-- end of .course-grid -->
+      </section> <!-- end of #courses -->
 
-      <!-- LEARNING RESOURCES (Flexbox with wrap) -->
+      <!-- ---------------------------------------------------------------
+           LEARNING RESOURCES SECTION - three boxes of useful links.
+           CSS uses FLEXBOX with flex-wrap: the boxes sit in a row and
+           wrap onto new lines on smaller screens.
+           --------------------------------------------------------------- -->
       <section id="resources">
         <h2>Learning Resources</h2>
         <p class="section-intro">Trusted websites we recommend for practice and reference.</p>
@@ -135,6 +228,8 @@
           <article class="resource">
             <h3>Documentation</h3>
             <ul>
+              <!-- target="_blank" opens the link in a NEW TAB.
+                   rel="noopener" is a safety setting that goes with it. -->
               <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
               <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a></li>
               <li><a href="https://www.php.net/" target="_blank" rel="noopener">PHP Manual</a></li>
@@ -159,24 +254,41 @@
         </div>
       </section>
 
-      <!-- MULTIMEDIA: video + audio -->
+      <!-- ---------------------------------------------------------------
+           MEDIA SECTION - one HTML5 video and one HTML5 audio player.
+           CSS GRID puts them side by side on tablet/desktop and stacks
+           them on phones.
+           --------------------------------------------------------------- -->
       <section id="media">
         <h2>Watch and Listen</h2>
 
         <div class="media-grid">
+
+          <!-- VIDEO inside a <figure> so it can have a caption -->
           <figure>
+            <!-- controls = show play/pause/volume buttons
+                 preload="metadata" = only load the length at first, not the
+                 whole video, so the page loads faster
+                 poster = the picture shown before the video starts -->
             <video controls preload="metadata" poster="images/webdep.jpg">
+              <!-- <source> points to the video file. type tells the browser
+                   the format so it can check it can play it. -->
               <source src="media/intro.mp4" type="video/mp4">
+              <!-- This text only appears in very old browsers that cannot
+                   play video -->
               Your browser does not support the video tag.
             </video>
             <figcaption>Video: a quick introduction to Study Corner.</figcaption>
           </figure>
 
+          <!-- AUDIO inside a <figure> with a caption -->
           <figure>
             <div class="audio-card">
               <h3>Focus Sounds</h3>
               <p>Calm background sound to help you concentrate during a study session.</p>
               <audio controls preload="metadata">
+                <!-- TWO sources: the browser plays the first one it
+                     supports. MP3 works almost everywhere; OGG is a backup. -->
                 <source src="media/focus.mp3" type="audio/mpeg">
                 <source src="media/focus.ogg" type="audio/ogg">
                 Your browser does not support the audio element.
@@ -187,10 +299,14 @@
         </div>
       </section>
 
-      <!-- STUDY TIPS -->
+      <!-- ---------------------------------------------------------------
+           STUDY TIPS SECTION - an ordered (numbered) list.
+           <ol> = numbered list, <ul> = bullet list.
+           --------------------------------------------------------------- -->
       <section id="tips">
         <h2>Study Tips</h2>
         <ol class="tips-list">
+          <!-- <strong> makes text bold AND marks it as important -->
           <li><strong>Work in short blocks.</strong> Study for 25 to 35 minutes, then take a 5-minute break.</li>
           <li><strong>Practise, don't just read.</strong> Build small examples to test what you learn.</li>
           <li><strong>Limit distractions.</strong> Put your phone away and stop doomscrolling.</li>
@@ -198,13 +314,20 @@
         </ol>
       </section>
 
-    </main>
+    </main> <!-- end of main content -->
 
-    <!-- SIDEBAR: secondary information -->
+    <!-- =================================================================
+         SIDEBAR - semantic tag <aside> = extra information related to the
+         page but not the main content.
+         Desktop: on the right (25% width).
+         Tablet: under the main content, two boxes side by side.
+         Phone: under the main content, stacked.
+         ================================================================= -->
     <aside>
       <section class="side-block">
         <h2>Announcements</h2>
 
+        <!-- Each announcement is its own <article> -->
         <article class="announcement">
           <h3>New course added</h3>
           <p>Git &amp; GitHub is now available for all students.</p>
@@ -223,6 +346,8 @@
 
       <section class="side-block">
         <h2>Upcoming</h2>
+        <!-- Each list item uses FLEXBOX to line up the blue week label
+             and the text on one row -->
         <ul class="deadlines">
           <li><span>Week 2</span> Workshop submission</li>
           <li><span>Week 7</span> Practical exam</li>
@@ -231,9 +356,14 @@
       </section>
     </aside>
 
-  </div>
+  </div> <!-- end of .layout -->
 
-  <!-- FOOTER -->
+  <!-- =================================================================
+       3. FOOTER - semantic tag <footer> = the bottom of the page.
+       id="contact" is what the "Contact" menu link jumps to.
+       CSS GRID: 1 column on phones, 3 columns on tablet and desktop.
+       The copyright line spans across all columns (grid-column: 1 / -1).
+       ================================================================= -->
   <footer id="contact" class="site-footer">
     <div class="footer-grid">
       <section>
@@ -252,10 +382,12 @@
 
       <section>
         <h2>Contact</h2>
+        <!-- mailto: opens the visitor's email app with this address filled in -->
         <p><a href="mailto:np03cy5a260001@heraldcollege.edu.np">np03cy5a260001@heraldcollege.edu.np</a></p>
         <p>Herald College Kathmandu</p>
       </section>
 
+      <!-- &copy; is how you write the © symbol in HTML -->
       <p class="copyright">&copy; 2026 Study Corner. Built for 5CS045 Full Stack Web Development, Week 1.</p>
     </div>
   </footer>
