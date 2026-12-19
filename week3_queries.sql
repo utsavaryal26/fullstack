@@ -1,0 +1,12 @@
+-- ============================================
+-- Week 3 Workshop - Study Corner database
+-- ============================================
+
+-- 3. Fix: Course primary key
+-- 3. Fix: Resource Title and URL NOT NULL
+-- 5. INNER JOIN: resources with course and department
+-- 5. LEFT JOIN: all courses (Cloud Computing shows NULL)
+-- 5. LEFT JOIN: all departments (Cyber Security shows NULL)
+-- 6. VIEW: course_resources (+ SELECT from the view)
+-- 7. COUNT + GROUP BY: resources per course
+-- 8. CTE: courses with 2 or more resources
