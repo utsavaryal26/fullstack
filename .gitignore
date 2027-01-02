@@ -1,0 +1,14 @@
+# Mac Finder file
+.DS_Store
+
+# Contains your database PASSWORD: never upload it to GitHub
+config.php
+
+# Uploaded images stay on the server, not on GitHub
+uploads/*
+!uploads/.gitkeep
+
+# Week 6: Composer rebuilds vendor/, and Blade rebuilds the cache
+vendor/
+cache/*
+!cache/.gitkeep
